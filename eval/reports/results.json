@@ -1,0 +1,237 @@
+{
+  "machine": "windows/amd64, 16 CPUs, Go go1.27.5",
+  "crash": [
+    {
+      "name": "all safety measures",
+      "trials": 500,
+      "failed_trials": 0,
+      "trials_with_lost_writes": 0,
+      "lost_keys": 0,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 0,
+      "unopenable": 0,
+      "scan_mismatch_trials": 0
+    },
+    {
+      "name": "log not fsynced (SyncNever)",
+      "trials": 500,
+      "failed_trials": 354,
+      "trials_with_lost_writes": 354,
+      "lost_keys": 8759,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 0,
+      "unopenable": 0,
+      "scan_mismatch_trials": 0,
+      "example_failure": "seed=1000002 crashAt=990 acked=521 lost=35 corrupt=0 torn=false open=\u003cnil\u003e scan=0"
+    },
+    {
+      "name": "no checksums",
+      "trials": 500,
+      "failed_trials": 0,
+      "trials_with_lost_writes": 0,
+      "lost_keys": 0,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 0,
+      "unopenable": 0,
+      "scan_mismatch_trials": 0
+    },
+    {
+      "name": "manifest overwritten in place",
+      "trials": 500,
+      "failed_trials": 15,
+      "trials_with_lost_writes": 0,
+      "lost_keys": 0,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 0,
+      "unopenable": 15,
+      "scan_mismatch_trials": 0,
+      "example_failure": "seed=1000096 crashAt=1285 acked=435 lost=0 corrupt=0 torn=false open=lsm: corrupt file: manifest header scan=0"
+    },
+    {
+      "name": "new tables not fsynced",
+      "trials": 500,
+      "failed_trials": 475,
+      "trials_with_lost_writes": 0,
+      "lost_keys": 0,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 0,
+      "unopenable": 475,
+      "scan_mismatch_trials": 0,
+      "example_failure": "seed=1000000 crashAt=1559 acked=530 lost=0 corrupt=0 torn=false open=table 33: lsm: corrupt file: bad table magic scan=0"
+    },
+    {
+      "name": "directory not fsynced",
+      "trials": 500,
+      "failed_trials": 499,
+      "trials_with_lost_writes": 499,
+      "lost_keys": 62641,
+      "trials_with_corrupt_values": 0,
+      "torn_batches": 5,
+      "unopenable": 0,
+      "scan_mismatch_trials": 0,
+      "example_failure": "seed=1000000 crashAt=1548 acked=530 lost=158 corrupt=0 torn=false open=\u003cnil\u003e scan=0"
+    }
+  ],
+  "bit_rot": [
+    {
+      "name": "all safety measures",
+      "trials": 500,
+      "harmless": 0,
+      "detected": 500,
+      "silent_wrong_answers": 0
+    },
+    {
+      "name": "no checksums",
+      "trials": 500,
+      "harmless": 72,
+      "detected": 17,
+      "silent_wrong_answers": 411
+    }
+  ],
+  "bloom": [
+    {
+      "config": "no bloom filter",
+      "keys": 200000,
+      "tables": 22,
+      "block_reads_per_missing_lookup": 21.9911,
+      "us_per_missing_lookup": 572.3175,
+      "block_reads_per_present_lookup": 11.4655,
+      "us_per_present_lookup": 342.08575,
+      "false_positive_rate": 0
+    },
+    {
+      "config": "5 bits per key",
+      "keys": 200000,
+      "tables": 22,
+      "block_reads_per_missing_lookup": 1.9942,
+      "us_per_missing_lookup": 51.9187,
+      "block_reads_per_present_lookup": 1.9666,
+      "us_per_present_lookup": 79.13015,
+      "false_positive_rate": 0.09068213959283529
+    },
+    {
+      "config": "10 bits per key",
+      "keys": 200000,
+      "tables": 22,
+      "block_reads_per_missing_lookup": 0.17895,
+      "us_per_missing_lookup": 12.599,
+      "block_reads_per_present_lookup": 1.08705,
+      "us_per_present_lookup": 28.0535,
+      "false_positive_rate": 0.008137382850334909
+    },
+    {
+      "config": "16 bits per key",
+      "keys": 200000,
+      "tables": 22,
+      "block_reads_per_missing_lookup": 0.01065,
+      "us_per_missing_lookup": 4.83555,
+      "block_reads_per_present_lookup": 1.0042,
+      "us_per_present_lookup": 28.1406,
+      "false_positive_rate": 0.00048428682512470956
+    }
+  ],
+  "compaction": [
+    {
+      "config": "leveled compaction",
+      "writes": 500000,
+      "distinct_keys": 50000,
+      "write_amplification": 3.2620068103448276,
+      "space_amplification": 1.8612548275862069,
+      "tables_probed_per_get": 1.6506,
+      "block_reads_per_get": 0.85255,
+      "us_per_get": 38.20905,
+      "block_reads_per_100_key_scan": 13.4595,
+      "us_per_100_key_scan": 545.408,
+      "tables": 13,
+      "load_seconds": 13.0898617
+    },
+    {
+      "config": "no compaction (flush only)",
+      "writes": 500000,
+      "distinct_keys": 50000,
+      "write_amplification": 1.9550214310344827,
+      "space_amplification": 9.283835,
+      "tables_probed_per_get": 4.68765,
+      "block_reads_per_get": 0.88195,
+      "us_per_get": 35.4187,
+      "block_reads_per_100_key_scan": 74.077,
+      "us_per_100_key_scan": 2748.2685,
+      "tables": 49,
+      "load_seconds": 9.198128
+    }
+  ],
+  "group_commit": [
+    {
+      "mode": "fsync per write",
+      "writers": 1,
+      "writes_per_sec": 998,
+      "writes_per_fsync": 1
+    },
+    {
+      "mode": "fsync per write",
+      "writers": 4,
+      "writes_per_sec": 900,
+      "writes_per_fsync": 1
+    },
+    {
+      "mode": "fsync per write",
+      "writers": 16,
+      "writes_per_sec": 936.3333333333334,
+      "writes_per_fsync": 1
+    },
+    {
+      "mode": "fsync per write",
+      "writers": 64,
+      "writes_per_sec": 838.3333333333334,
+      "writes_per_fsync": 1
+    },
+    {
+      "mode": "group commit",
+      "writers": 1,
+      "writes_per_sec": 849.3333333333334,
+      "writes_per_fsync": 1
+    },
+    {
+      "mode": "group commit",
+      "writers": 4,
+      "writes_per_sec": 1489.3333333333333,
+      "writes_per_fsync": 2.5257207461842848
+    },
+    {
+      "mode": "group commit",
+      "writers": 16,
+      "writes_per_sec": 4620.333333333333,
+      "writes_per_fsync": 9.173395102581072
+    },
+    {
+      "mode": "group commit",
+      "writers": 64,
+      "writes_per_sec": 12074,
+      "writes_per_fsync": 33.85233644859813
+    },
+    {
+      "mode": "no fsync (SyncNever)",
+      "writers": 1,
+      "writes_per_sec": 24106.666666666668,
+      "writes_per_fsync": 0
+    },
+    {
+      "mode": "no fsync (SyncNever)",
+      "writers": 4,
+      "writes_per_sec": 23989.666666666668,
+      "writes_per_fsync": 0
+    },
+    {
+      "mode": "no fsync (SyncNever)",
+      "writers": 16,
+      "writes_per_sec": 24125.666666666668,
+      "writes_per_fsync": 0
+    },
+    {
+      "mode": "no fsync (SyncNever)",
+      "writers": 64,
+      "writes_per_sec": 24157.666666666668,
+      "writes_per_fsync": 0
+    }
+  ]
+}
